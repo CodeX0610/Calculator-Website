@@ -1,63 +1,113 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
-    font-family: 'Segoe UI', sans-serif;
-    background: #222;
+    padding: 20px;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #1a1a1a;
+    color: #fff;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    min-height: 100vh; }
+    min-height: 100vh;
+    gap: 24px;
+}
+
 .calculator {
-    width: 320px;
-    background: #333;
-    border-radius: 25px;
+    width: 100%;
+    max-width: 340px;
+    background: #2c2c2c;
+    border-radius: 24px;
     padding: 20px;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
 #display {
     width: 100%;
-    height: 60px;
+    height: 68px;
     background: #000;
     color: #fff;
     font-size: 2rem;
     text-align: right;
-    border-radius: 10px;
-    padding: 0 10px;
-    margin-bottom: 20px;
-    box-sizing: border-box; }
+    border: none;
+    outline: none;
+    border-radius: 12px;
+    padding: 0 14px;
+    margin-bottom: 18px;
+}
+
 .buttons {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 15px; }
+    gap: 12px;
+}
+
 button {
     height: 60px;
-    font-size: 1.5rem;
+    font-size: 1.4rem;
     border: none;
-    border-radius: 15px;
+    border-radius: 14px;
     cursor: pointer;
-    transition: 0.2s;
-    color: #fff; }
+    transition: background-color 0.15s ease, transform 0.08s ease;
+    color: #fff;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
 button:not(.operator):not(.function) {
-    background: #444; }
+    background: #444;
+}
+
 button:not(.operator):not(.function):hover {
-    background: #555; }
+    background: #555;
+}
+
 button.zero {
-    grid-column: span 2; }
+    grid-column: span 2;
+}
+
 button.operator {
-    background: #ff9500; }
+    background: #ff9500;
+}
+
 button.operator:hover {
-    background: #e08900; }
+    background: #e08900;
+}
+
 button.equal {
     background: #ff9500;
-    font-weight: bold; }
+    font-weight: bold;
+}
+
 button.function {
     background: #a5a5a5;
-    color: #000; }
+    color: #000;
+}
+
 button.function:hover {
-    background: #999; }
+    background: #929292;
+}
+
 footer {
-    position: fixed;
-    bottom: 0;
-    width: 100%;
     text-align: center;
-    padding: 10px 0;
-    color: white;
-    font-size: 14px; }
+    color: #b0b0b0;
+    font-size: 0.875rem;
+}
+
+footer p {
+    margin: 0;
+}
